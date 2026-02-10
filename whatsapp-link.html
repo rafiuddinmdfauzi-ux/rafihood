@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WhatsApp Link Generator</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f4f6f8;
+      padding: 20px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      max-width: 420px;
+      margin: auto;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+    h1 {
+      font-size: 20px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    label {
+      font-size: 14px;
+      font-weight: 600;
+    }
+    input, textarea {
+      width: 100%;
+      margin-top: 6px;
+      margin-bottom: 14px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      background: #25D366;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 16px;
+      word-break: break-all;
+      background: #f1f1f1;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+    .copy {
+      margin-top: 10px;
+      background: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Auto WhatsApp Link</h1>
+
+    <label>Nombor Telefon (contoh: 60123456789)</label>
+    <input id="phone" placeholder="60123456789" />
+
+    <label>Mesej (optional)</label>
+    <textarea id="message" rows="3" placeholder="Hai, saya berminat..."></textarea>
+
+    <button onclick="generateLink()">Generate Link</button>
+
+    <div id="output" class="result" style="display:none;"></div>
+    <button id="copyBtn" class="copy" style="display:none;" onclick="copyLink()">Copy Link</button>
+  </div>
+
+  <script>
+    function generateLink() {
+      const phone = document.getElementById('phone').value.trim();
+      const message = encodeURIComponent(document.getElementById('message').value.trim());
+
+      if (!phone) {
+        alert('Sila masukkan nombor telefon');
+        return;
+      }
+
+      let link = `https://wa.me/${phone}`;
+      if (message) link += `?text=${message}`;
+
+      const output = document.getElementById('output');
+      output.style.display = 'block';
+      output.innerText = link;
+
+      document.getElementById('copyBtn').style.display = 'block';
+    }
+
+    function copyLink() {
+      const text = document.getElementById('output').innerText;
+      navigator.clipboard.writeText(text);
+      alert('Link disalin');
+    }
+  </script>
+</body>
+</html>
